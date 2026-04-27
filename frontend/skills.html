@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills - Abel Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        nav {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+        }
+
+        h2 {
+            margin-bottom: 1.5rem;
+            color: #00d2ff;
+        }
+
+        .skill-item {
+            background: rgba(255,255,255,0.05);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-bar {
+            background: rgba(255,255,255,0.2);
+            height: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+            height: 100%;
+            line-height: 25px;
+            padding-left: 15px;
+            color: white;
+            font-size: 13px;
+            border-radius: 12px;
+            animation: fillBar 1s ease;
+        }
+
+        @keyframes fillBar {
+            from { width: 0; }
+        }
+
+        /* Loading Skeleton */
+        .skeleton {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin: 1rem 0;
+            padding: 1rem;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .skeleton-title {
+            height: 20px;
+            width: 60%;
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .skeleton-bar {
+            height: 25px;
+            width: 100%;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0,0,0,0.3);
+            margin-top: 2rem;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #00d2ff;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">Abel Portfolio</div>
+        <div class="nav-links">
+            <a href="/index.html">Home</a>
+            <a href="/skills.html">Skills</a>
+            <a href="/projects.html">Projects</a>
+            <a href="/contact.html">Contact</a>
+            <a href="/login.html">Login</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>My Technical Skills</h2>
+            <div id="skillsList">
+                <!-- Loading skeletons -->
+                <div class="skeleton">
+                    <div class="skeleton-title"></div>
+                    <div class="skeleton-bar"></div>
+                </div>
+                <div class="skeleton">
+                    <div class="skeleton-title"></div>
+                    <div class="skeleton-bar"></div>
+                </div>
+                <div class="skeleton">
+                    <div class="skeleton-title"></div>
+                    <div class="skeleton-bar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="theme-toggle" onclick="toggleTheme()">??</div>
+
+    <footer>
+        <p>&copy; 2024 Abel Portfolio. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        async function loadSkills() {
+            try {
+                const response = await fetch(`${API_URL}/skills`);
+                const data = await response.json();
+                const skills = data.skills || [];
+                
+                const skillsList = document.getElementById('skillsList');
+                if (skills.length === 0) {
+                    skillsList.innerHTML = '<p style="text-align:center">No skills added yet. Add your first skill!</p>';
+                } else {
+                    skillsList.innerHTML = skills.map(skill => `
+                        <div class="skill-item">
+                            <strong>${skill.name}</strong>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${skill.percentage}%">
+                                    ${skill.percentage}%
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                document.getElementById('skillsList').innerHTML = '<p style="text-align:center">Error loading skills. Make sure backend is running.</p>';
+            }
+        }
+
+        // Dark/Light Mode Toggle
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const toggle = document.querySelector('.theme-toggle');
+            if (document.body.classList.contains('light-mode')) {
+                toggle.innerHTML = '??';
+                localStorage.setItem('theme', 'light');
+                // Add light mode styles dynamically
+                document.body.style.background = 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)';
+                document.body.style.color = '#333';
+            } else {
+                toggle.innerHTML = '??';
+                localStorage.setItem('theme', 'dark');
+                document.body.style.background = 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)';
+                document.body.style.color = '#fff';
+            }
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-mode');
+            document.querySelector('.theme-toggle').innerHTML = '??';
+            document.body.style.background = 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)';
+            document.body.style.color = '#333';
+        }
+
+        loadSkills();
+    </script>
+</body>
+</html>

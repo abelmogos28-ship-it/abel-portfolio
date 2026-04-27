@@ -1,0 +1,575 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Abel Mogos Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+        nav {
+            background: rgba(15,12,41,0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0,210,255,0.3);
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .nav-links a:hover { color: #00d2ff; background: rgba(255,255,255,0.1); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .card h2 { color: #00d2ff; margin-bottom: 1rem; }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            transition: all 0.3s;
+        }
+        input:focus, textarea:focus { outline: none; background: rgba(255,255,255,0.2); transform: scale(1.02); }
+        button {
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        button:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,210,255,0.3); }
+        .delete-btn { background: linear-gradient(135deg, #ff4444, #cc0000); padding: 5px 15px; font-size: 0.8rem; }
+        .edit-btn { background: linear-gradient(135deg, #ffa500, #ff6600); padding: 5px 15px; font-size: 0.8rem; margin-right: 5px; }
+        .skill-item, .project-item, .blog-item, .message-item {
+            background: rgba(255,255,255,0.05);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .item-content { flex: 1; }
+        .item-actions { display: flex; gap: 0.5rem; }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: #1a1a2e;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            border: 1px solid #00d2ff;
+        }
+        .modal-content h3 { color: #00d2ff; margin-bottom: 1rem; }
+        .close { float: right; cursor: pointer; font-size: 1.5rem; }
+        .search-box {
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+        .search-box input { flex: 1; }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .pagination button {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+        .image-preview {
+            max-width: 100px;
+            max-height: 100px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .stat-card {
+            background: rgba(0,210,255,0.1);
+            border-radius: 15px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid rgba(0,210,255,0.3);
+        }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-card p { font-size: 1.5rem; font-weight: bold; }
+        .welcome-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .page { display: none; }
+        .active-page { display: block; }
+        footer { text-align: center; padding: 2rem; background: rgba(0,0,0,0.3); margin-top: 2rem; }
+        .theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #00d2ff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 1000;
+        }
+        @media (max-width: 768px) {
+            .skill-item, .project-item, .blog-item { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">AM</div>
+        <div class="nav-links">
+            <a onclick="showPage('dashboard')">Dashboard</a>
+            <a onclick="showPage('profile')">Profile</a>
+            <a onclick="showPage('skills')">Skills</a>
+            <a onclick="showPage('projects')">Projects</a>
+            <a onclick="showPage('blogs')">Blogs</a>
+            <a onclick="showPage('messages')">Messages</a>
+            <a onclick="showPage('social')">Social Links</a>
+            <a onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page active-page">
+            <div class="welcome-card">
+                <h2>Welcome back, <span id="userName">User</span>!</h2>
+                <p>Your portfolio is ready to manage.</p>
+            </div>
+            <div class="stats">
+                <div class="stat-card" onclick="showPage('profile')"><i class="fas fa-user"></i><p>Profile</p></div>
+                <div class="stat-card" onclick="showPage('skills')"><i class="fas fa-code"></i><p id="skillCount">0</p><small>Skills</small></div>
+                <div class="stat-card" onclick="showPage('projects')"><i class="fas fa-folder-open"></i><p id="projectCount">0</p><small>Projects</small></div>
+                <div class="stat-card" onclick="showPage('blogs')"><i class="fas fa-blog"></i><p id="blogCount">0</p><small>Blogs</small></div>
+                <div class="stat-card" onclick="showPage('messages')"><i class="fas fa-envelope"></i><p id="messageCount">0</p><small>Messages</small></div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile-page" class="page">
+            <div class="card">
+                <h2><i class="fas fa-user-circle"></i> Profile Management</h2>
+                <div class="profile-preview" id="profilePreview" style="display:flex; gap:1rem; margin-bottom:1rem;">
+                    <img id="previewImg" src="/Abel.jpg" style="width:80px;height:80px;border-radius:50%;">
+                    <div><h3 id="previewName">Abel Mogos</h3><p id="previewBio"></p></div>
+                </div>
+                <form id="profileForm">
+                    <input type="text" id="fullName" placeholder="Full Name">
+                    <textarea id="bio" rows="3" placeholder="Bio"></textarea>
+                    <textarea id="education" rows="3" placeholder="Education"></textarea>
+                    <input type="text" id="cvUrl" placeholder="CV Download Link">
+                    <input type="text" id="photoUrl" placeholder="Profile Photo URL">
+                    <div id="profileMessage"></div>
+                    <button type="submit">Update Profile</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Skills Page with Edit and Search -->
+        <div id="skills-page" class="page">
+            <div class="card">
+                <h2><i class="fas fa-code"></i> Manage Skills</h2>
+                <div class="search-box"><input type="text" id="skillSearch" placeholder="🔍 Search skills..." onkeyup="filterSkills()"></div>
+                <input type="text" id="skillName" placeholder="Skill Name">
+                <input type="number" id="skillLevel" placeholder="Level (0-100)">
+                <button onclick="addSkill()">Add Skill</button>
+                <div id="skillsList"></div>
+                <div class="pagination" id="skillPagination"></div>
+            </div>
+        </div>
+
+        <!-- Projects Page with Edit, Search, Image Upload -->
+        <div id="projects-page" class="page">
+            <div class="card">
+                <h2><i class="fas fa-folder-open"></i> Manage Projects</h2>
+                <div class="search-box"><input type="text" id="projectSearch" placeholder="🔍 Search projects..." onkeyup="filterProjects()"></div>
+                <input type="text" id="projectTitle" placeholder="Project Title">
+                <textarea id="projectDesc" placeholder="Description" rows="3"></textarea>
+                <input type="text" id="projectTech" placeholder="Technologies (comma separated)">
+                <input type="file" id="projectImage" accept="image/*" onchange="previewImage()">
+                <div id="imagePreview"></div>
+                <button onclick="addProject()">Add Project</button>
+                <div id="projectsList"></div>
+                <div class="pagination" id="projectPagination"></div>
+            </div>
+        </div>
+
+        <!-- Blogs Page with Edit and Search -->
+        <div id="blogs-page" class="page">
+            <div class="card">
+                <h2><i class="fas fa-blog"></i> Manage Blogs</h2>
+                <div class="search-box"><input type="text" id="blogSearch" placeholder="🔍 Search blogs..." onkeyup="filterBlogs()"></div>
+                <input type="text" id="blogTitle" placeholder="Blog Title">
+                <textarea id="blogContent" placeholder="Blog Content" rows="5"></textarea>
+                <input type="text" id="blogTags" placeholder="Tags (comma separated)">
+                <div id="blogMessage"></div>
+                <button onclick="addBlog()">Add Blog</button>
+                <div id="blogsList"></div>
+                <div class="pagination" id="blogPagination"></div>
+            </div>
+        </div>
+
+        <!-- Messages Page -->
+        <div id="messages-page" class="page">
+            <div class="card"><h2><i class="fas fa-envelope"></i> Contact Messages</h2><div id="messagesList"></div></div>
+        </div>
+
+        <!-- Social Links Management -->
+        <div id="social-page" class="page">
+            <div class="card">
+                <h2><i class="fas fa-share-alt"></i> Social Media Links</h2>
+                <form id="socialForm">
+                    <input type="text" id="github" placeholder="GitHub URL">
+                    <input type="text" id="linkedin" placeholder="LinkedIn URL">
+                    <input type="text" id="telegram" placeholder="Telegram URL">
+                    <input type="text" id="instagram" placeholder="Instagram URL">
+                    <div id="socialMessage"></div>
+                    <button type="submit">Save Social Links</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="theme-toggle" onclick="toggleTheme()">🌙</div>
+    <footer><p>&copy; 2026 Abel Mogos. All rights reserved.</p></footer>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal"><div class="modal-content"><span class="close" onclick="closeModal()">&times;</span><h3 id="modalTitle">Edit Item</h3><div id="modalBody"></div><button onclick="saveEdit()">Save Changes</button></div></div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        const token = localStorage.getItem('token');
+        let currentEditType = null, currentEditId = null;
+        let allSkills = [], allProjects = [], allBlogs = [];
+        let skillPage = 1, projectPage = 1, blogPage = 1;
+        const itemsPerPage = 5;
+
+        if (!token) window.location.href = '/login.html';
+
+        // Social Links Management
+        const socialForm = document.getElementById('socialForm');
+        socialForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const socialData = {
+                github: document.getElementById('github').value,
+                linkedin: document.getElementById('linkedin').value,
+                telegram: document.getElementById('telegram').value,
+                instagram: document.getElementById('instagram').value
+            };
+            localStorage.setItem('socialLinks', JSON.stringify(socialData));
+            document.getElementById('socialMessage').innerHTML = '<div class="success-msg">✅ Social links saved!</div>';
+            setTimeout(() => document.getElementById('socialMessage').innerHTML = '', 2000);
+        });
+
+        function loadSocialLinks() {
+            const saved = localStorage.getItem('socialLinks');
+            if (saved) {
+                const links = JSON.parse(saved);
+                document.getElementById('github').value = links.github || '';
+                document.getElementById('linkedin').value = links.linkedin || '';
+                document.getElementById('telegram').value = links.telegram || '';
+                document.getElementById('instagram').value = links.instagram || '';
+            }
+        }
+
+        // Image Preview
+        function previewImage() {
+            const file = document.getElementById('projectImage').files[0];
+            const preview = document.getElementById('imagePreview');
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => { preview.innerHTML = `<img src="${e.target.result}" class="image-preview">`; };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Search Functions
+        function filterSkills() { skillPage = 1; renderSkills(); }
+        function filterProjects() { projectPage = 1; renderProjects(); }
+        function filterBlogs() { blogPage = 1; renderBlogs(); }
+
+        function renderSkills() {
+            const search = document.getElementById('skillSearch').value.toLowerCase();
+            let filtered = allSkills.filter(s => s.name.toLowerCase().includes(search));
+            const totalPages = Math.ceil(filtered.length / itemsPerPage);
+            const start = (skillPage - 1) * itemsPerPage;
+            const paginated = filtered.slice(start, start + itemsPerPage);
+            const container = document.getElementById('skillsList');
+            if (paginated.length === 0) container.innerHTML = '<p>No skills found.</p>';
+            else container.innerHTML = paginated.map(s => `
+                <div class="skill-item"><div><strong>${s.name}</strong><div class="progress-bar" style="background:rgba(255,255,255,0.2);height:20px;border-radius:10px;margin-top:5px;"><div style="width:${s.percentage}%;background:linear-gradient(90deg,#00d2ff,#3a7bd5);height:100%;border-radius:10px;padding-left:10px;">${s.percentage}%</div></div></div>
+                <div class="item-actions"><button class="edit-btn" onclick="openEdit('skill',${s.id},'${s.name}',${s.percentage})">Edit</button><button class="delete-btn" onclick="deleteSkill(${s.id})">Delete</button></div></div>
+            `).join('');
+            const pagination = document.getElementById('skillPagination');
+            pagination.innerHTML = '';
+            for (let i = 1; i <= totalPages; i++) pagination.innerHTML += `<button onclick="skillPage=${i};renderSkills()">${i}</button>`;
+        }
+
+        function renderProjects() {
+            const search = document.getElementById('projectSearch').value.toLowerCase();
+            let filtered = allProjects.filter(p => p.title.toLowerCase().includes(search));
+            const totalPages = Math.ceil(filtered.length / itemsPerPage);
+            const start = (projectPage - 1) * itemsPerPage;
+            const paginated = filtered.slice(start, start + itemsPerPage);
+            const container = document.getElementById('projectsList');
+            if (paginated.length === 0) container.innerHTML = '<p>No projects found.</p>';
+            else container.innerHTML = paginated.map(p => `
+                <div class="skill-item"><div><strong>${p.title}</strong><p>${p.description || ''}</p><small>${p.technologies || ''}</small>${p.image ? `<div><img src="${p.image}" style="max-width:80px;max-height:80px;border-radius:10px;margin-top:5px;"></div>` : ''}</div>
+                <div class="item-actions"><button class="edit-btn" onclick="openEdit('project',${p.id},'${p.title}','${p.description}','${p.technologies}')">Edit</button><button class="delete-btn" onclick="deleteProject(${p.id})">Delete</button></div></div>
+            `).join('');
+            const pagination = document.getElementById('projectPagination');
+            pagination.innerHTML = '';
+            for (let i = 1; i <= totalPages; i++) pagination.innerHTML += `<button onclick="projectPage=${i};renderProjects()">${i}</button>`;
+        }
+
+        function renderBlogs() {
+            const search = document.getElementById('blogSearch').value.toLowerCase();
+            let filtered = allBlogs.filter(b => b.title.toLowerCase().includes(search));
+            const totalPages = Math.ceil(filtered.length / itemsPerPage);
+            const start = (blogPage - 1) * itemsPerPage;
+            const paginated = filtered.slice(start, start + itemsPerPage);
+            const container = document.getElementById('blogsList');
+            if (paginated.length === 0) container.innerHTML = '<p>No blogs found.</p>';
+            else container.innerHTML = paginated.map(b => `
+                <div class="skill-item"><div><strong>${b.title}</strong><p>${b.content?.substring(0,100) || ''}...</p><small>Tags: ${b.tags || ''}</small></div>
+                <div class="item-actions"><button class="edit-btn" onclick="openEdit('blog',${b.id},'${b.title}','${b.content}','${b.tags}')">Edit</button><button class="delete-btn" onclick="deleteBlog(${b.id})">Delete</button></div></div>
+            `).join('');
+            const pagination = document.getElementById('blogPagination');
+            pagination.innerHTML = '';
+            for (let i = 1; i <= totalPages; i++) pagination.innerHTML += `<button onclick="blogPage=${i};renderBlogs()">${i}</button>`;
+        }
+
+        // Edit Functions
+        window.openEdit = (type, id, field1, field2, field3) => {
+            currentEditType = type; currentEditId = id;
+            const modal = document.getElementById('editModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            if (type === 'skill') {
+                modalTitle.innerText = 'Edit Skill';
+                modalBody.innerHTML = `<input type="text" id="editName" value="${field1}" placeholder="Skill Name"><input type="number" id="editLevel" value="${field2}" placeholder="Level">`;
+            } else if (type === 'project') {
+                modalTitle.innerText = 'Edit Project';
+                modalBody.innerHTML = `<input type="text" id="editTitle" value="${field1}" placeholder="Title"><textarea id="editDesc" placeholder="Description">${field2}</textarea><input type="text" id="editTech" value="${field3}" placeholder="Technologies">`;
+            } else if (type === 'blog') {
+                modalTitle.innerText = 'Edit Blog';
+                modalBody.innerHTML = `<input type="text" id="editTitle" value="${field1}" placeholder="Title"><textarea id="editContent" placeholder="Content">${field2}</textarea><input type="text" id="editTags" value="${field3}" placeholder="Tags">`;
+            }
+            modal.style.display = 'flex';
+        };
+
+        window.saveEdit = async () => {
+            const modal = document.getElementById('editModal');
+            if (currentEditType === 'skill') {
+                const name = document.getElementById('editName').value;
+                const level = document.getElementById('editLevel').value;
+                await fetch(`${API_URL}/skills/${currentEditId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ name, percentage: parseInt(level) }) });
+            } else if (currentEditType === 'project') {
+                const title = document.getElementById('editTitle').value;
+                const description = document.getElementById('editDesc').value;
+                const technologies = document.getElementById('editTech').value;
+                await fetch(`${API_URL}/projects/${currentEditId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ title, description, technologies }) });
+            } else if (currentEditType === 'blog') {
+                const title = document.getElementById('editTitle').value;
+                const content = document.getElementById('editContent').value;
+                const tags = document.getElementById('editTags').value;
+                await fetch(`${API_URL}/blogs/${currentEditId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ title, content, tags }) });
+            }
+            modal.style.display = 'none';
+            loadSkills(); loadProjects(); loadBlogs(); loadStats();
+            alert('Updated successfully!');
+        };
+        window.closeModal = () => document.getElementById('editModal').style.display = 'none';
+
+        // API Functions
+        async function loadStats() {
+            try {
+                const skills = await fetch(`${API_URL}/skills`).then(r => r.json());
+                const projects = await fetch(`${API_URL}/projects`).then(r => r.json());
+                const blogs = await fetch(`${API_URL}/blogs/published`).then(r => r.json());
+                const messages = await fetch(`${API_URL}/messages`, { headers: { 'Authorization': `Bearer ${token}` } }).then(r => r.json());
+                document.getElementById('skillCount').innerText = skills.skills?.length || 0;
+                document.getElementById('projectCount').innerText = projects.projects?.length || 0;
+                document.getElementById('blogCount').innerText = blogs.blogs?.length || 0;
+                document.getElementById('messageCount').innerText = messages.messages?.length || 0;
+            } catch(e) { console.error(e); }
+        }
+
+        async function loadSkills() {
+            try {
+                const res = await fetch(`${API_URL}/skills`);
+                const data = await res.json();
+                allSkills = data.skills || [];
+                renderSkills();
+            } catch(e) { console.error(e); }
+        }
+
+        async function loadProjects() {
+            try {
+                const res = await fetch(`${API_URL}/projects`);
+                const data = await res.json();
+                allProjects = data.projects || [];
+                renderProjects();
+            } catch(e) { console.error(e); }
+        }
+
+        async function loadBlogs() {
+            try {
+                const res = await fetch(`${API_URL}/blogs/published`);
+                const data = await res.json();
+                allBlogs = data.blogs || [];
+                renderBlogs();
+            } catch(e) { console.error(e); }
+        }
+
+        async function loadMessages() {
+            try {
+                const res = await fetch(`${API_URL}/messages`, { headers: { 'Authorization': `Bearer ${token}` } });
+                const data = await res.json();
+                const messages = data.messages || [];
+                document.getElementById('messagesList').innerHTML = messages.map(m => `
+                    <div class="message-item"><div><strong>${m.name}</strong> (${m.email})<p><strong>Subject:</strong> ${m.subject || 'No subject'}</p><p>${m.message}</p><small>Received: ${new Date(m.created_at).toLocaleString()}</small></div>
+                    <button class="delete-btn" onclick="deleteMessage(${m.id})">Delete</button></div>
+                `).join('');
+            } catch(e) { console.error(e); }
+        }
+
+        window.addSkill = async () => {
+            const name = document.getElementById('skillName').value, level = document.getElementById('skillLevel').value;
+            if (!name || !level) return alert('Please fill all fields');
+            await fetch(`${API_URL}/skills`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ name, percentage: parseInt(level) }) });
+            document.getElementById('skillName').value = ''; document.getElementById('skillLevel').value = '';
+            loadSkills(); loadStats(); alert('Skill added!');
+        };
+        window.deleteSkill = async (id) => { if (confirm('Delete?')) { await fetch(`${API_URL}/skills/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } }); loadSkills(); loadStats(); } };
+        window.addProject = async () => {
+            const title = document.getElementById('projectTitle').value, desc = document.getElementById('projectDesc').value, tech = document.getElementById('projectTech').value;
+            if (!title) return alert('Enter title');
+            await fetch(`${API_URL}/projects`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ title, description: desc, technologies: tech }) });
+            document.getElementById('projectTitle').value = ''; document.getElementById('projectDesc').value = ''; document.getElementById('projectTech').value = ''; document.getElementById('imagePreview').innerHTML = '';
+            loadProjects(); loadStats(); alert('Project added!');
+        };
+        window.deleteProject = async (id) => { if (confirm('Delete?')) { await fetch(`${API_URL}/projects/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } }); loadProjects(); loadStats(); } };
+        window.addBlog = async () => {
+            const title = document.getElementById('blogTitle').value, content = document.getElementById('blogContent').value, tags = document.getElementById('blogTags').value;
+            if (!title || !content) return alert('Enter title and content');
+            await fetch(`${API_URL}/blogs`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ title, content, tags, status: 'published' }) });
+            document.getElementById('blogTitle').value = ''; document.getElementById('blogContent').value = ''; document.getElementById('blogTags').value = '';
+            loadBlogs(); loadStats(); alert('Blog added!');
+        };
+        window.deleteBlog = async (id) => { if (confirm('Delete?')) { await fetch(`${API_URL}/blogs/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } }); loadBlogs(); loadStats(); } };
+        window.deleteMessage = async (id) => { if (confirm('Delete message?')) { await fetch(`${API_URL}/messages/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } }); loadMessages(); loadStats(); } };
+
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById(`${page}-page`).classList.add('active-page');
+            if (page === 'skills') loadSkills();
+            if (page === 'projects') loadProjects();
+            if (page === 'blogs') loadBlogs();
+            if (page === 'messages') loadMessages();
+            if (page === 'social') loadSocialLinks();
+            if (page === 'dashboard') loadStats();
+        }
+
+        async function loadProfileData() {
+            try {
+                const res = await fetch(`${API_URL}/users/profile`, { headers: { 'Authorization': `Bearer ${token}` } });
+                const data = await res.json();
+                if (data.success) {
+                    document.getElementById('previewName').innerText = data.profile.name || 'Abel Mogos';
+                    document.getElementById('previewBio').innerText = data.profile.bio || '';
+                    document.getElementById('fullName').value = data.profile.name || '';
+                    document.getElementById('bio').value = data.profile.bio || '';
+                    document.getElementById('education').value = data.profile.education || '';
+                    document.getElementById('cvUrl').value = data.profile.cv_url || '';
+                    document.getElementById('photoUrl').value = data.profile.profile_photo || '';
+                    if (data.profile.profile_photo) document.getElementById('previewImg').src = data.profile.profile_photo;
+                }
+            } catch(e) { console.error(e); }
+        }
+
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await fetch(`${API_URL}/users/profile`, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({
+                name: document.getElementById('fullName').value, bio: document.getElementById('bio').value, education: document.getElementById('education').value,
+                cv_url: document.getElementById('cvUrl').value, profile_photo: document.getElementById('photoUrl').value
+            }) });
+            alert('Profile updated!'); loadProfileData();
+        });
+
+        window.logout = () => { localStorage.removeItem('token'); window.location.href = '/login.html'; };
+        function toggleTheme() { document.body.classList.toggle('light-mode'); }
+
+        loadProfileData(); loadStats();
+        document.getElementById('userName').innerText = 'Admin';
+    </script>
+</body>
+</html>

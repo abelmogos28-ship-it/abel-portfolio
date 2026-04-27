@@ -1,0 +1,340 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abel Mogos | Full Stack Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+        .cursor { width: 20px; height: 20px; border: 2px solid #00d2ff; border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transition: all 0.1s ease; }
+        .cursor-follower { width: 40px; height: 40px; background: rgba(0,210,255,0.1); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transition: all 0.2s ease; }
+        nav {
+            background: rgba(15,12,41,0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0,210,255,0.3);
+        }
+        .logo { font-size: 1.8rem; font-weight: bold; background: linear-gradient(135deg, #00d2ff, #3a7bd5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+        .nav-links a { color: #fff; text-decoration: none; font-weight: bold; padding: 0.5rem 1rem; border-radius: 5px; transition: all 0.3s; cursor: pointer; }
+        .nav-links a:hover { color: #00d2ff; background: rgba(255,255,255,0.1); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .hero { text-align: center; padding: 4rem 2rem; animation: fadeInUp 1s ease; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+        .profile-img { width: 180px; height: 180px; border-radius: 50%; border: 4px solid #00d2ff; margin-bottom: 1.5rem; object-fit: cover; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .hero h1 { font-size: 2.8rem; margin-bottom: 0.5rem; background: linear-gradient(135deg, #00d2ff, #3a7bd5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .typed-text { font-size: 1.2rem; color: #00d2ff; border-right: 3px solid #00d2ff; animation: blink 0.7s infinite; display: inline-block; }
+        @keyframes blink { 0%, 100% { border-color: transparent; } 50% { border-color: #00d2ff; } }
+        .hero p { max-width: 600px; margin: 1.5rem auto; color: #ccc; }
+        .button-container { display: flex; gap: 1.5rem; justify-content: center; margin-top: 1.5rem; }
+        .btn { display: inline-block; padding: 12px 32px; border-radius: 40px; text-decoration: none; font-weight: bold; transition: all 0.3s; cursor: pointer; border: none; font-size: 1rem; }
+        .btn-primary { background: linear-gradient(135deg, #00d2ff, #3a7bd5); color: white; box-shadow: 0 4px 15px rgba(0,210,255,0.3); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,210,255,0.5); }
+        .btn-outline { background: transparent; border: 2px solid #00d2ff; color: #00d2ff; }
+        .btn-outline:hover { background: #00d2ff; color: white; transform: translateY(-3px); }
+        
+        /* CV Button */
+        .cv-btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #ffa500, #ff6600);
+            color: white;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+        .cv-btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255,165,0,0.4); }
+        
+        .social-links { display: flex; justify-content: center; gap: 1.2rem; margin: 1.5rem 0; }
+        .social-links a { width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); border-radius: 50%; color: #fff; font-size: 1.2rem; transition: all 0.3s; }
+        .social-links a:hover { background: linear-gradient(135deg, #00d2ff, #3a7bd5); transform: translateY(-3px); }
+        .card { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border-radius: 20px; padding: 2rem; margin-bottom: 2rem; border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s; }
+        .card:hover { transform: translateY(-5px); border-color: #00d2ff; }
+        .card h2 { color: #00d2ff; margin-bottom: 1rem; font-size: 1.8rem; }
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .contact-info { background: rgba(255,255,255,0.05); border-radius: 20px; padding: 2rem; border: 1px solid rgba(255,255,255,0.1); }
+        .contact-info h2 { font-size: 1.5rem; margin-bottom: 1.5rem; color: #00d2ff; }
+        .info-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 10px; }
+        .info-item i { font-size: 1.3rem; color: #00d2ff; width: 35px; }
+        .contact-form-card { background: rgba(255,255,255,0.05); border-radius: 20px; padding: 2rem; border: 1px solid rgba(255,255,255,0.1); }
+        .contact-form-card h2 { font-size: 1.5rem; margin-bottom: 1.5rem; color: #00d2ff; }
+        input, textarea { width: 100%; padding: 12px; margin: 10px 0; border: none; border-radius: 10px; background: rgba(255,255,255,0.1); color: white; }
+        input:focus, textarea:focus { outline: none; background: rgba(255,255,255,0.2); }
+        button { width: 100%; padding: 12px; background: linear-gradient(135deg, #00d2ff, #3a7bd5); color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        .page { display: none; }
+        .active-page { display: block; }
+        footer { text-align: center; padding: 2rem; background: rgba(0,0,0,0.3); margin-top: 2rem; }
+        @media (max-width: 768px) { .contact-wrapper { grid-template-columns: 1fr; } .hero h1 { font-size: 2rem; } .button-container { flex-direction: column; align-items: center; } .btn { width: 200px; text-align: center; } }
+    </style>
+</head>
+<body>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav>
+        <div class="logo">AM</div>
+        <div class="nav-links">
+            <a onclick="showPage('home')">Home</a>
+            <a onclick="showPage('skills')">Skills</a>
+            <a onclick="showPage('projects')">Projects</a>
+            <a onclick="showPage('blogs')">Blogs</a>
+            <a onclick="showPage('contact')">Contact</a>
+            <a href="/login.html">Login</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Home Page -->
+        <div id="home-page" class="page active-page">
+            <div class="hero">
+                <img id="profileImage" src="/Abel.jpg" alt="Profile" class="profile-img" onerror="this.src='https://ui-avatars.com/api/?background=00d2ff&color=fff&size=180&name=Abel'">
+                <h1 id="profileName">Abel Mogos</h1>
+                <div class="typed-text" id="typed-text"></div>
+                <p id="profileBio">Building exceptional digital experiences with modern web technologies.</p>
+                
+                <!-- CV Download Button -->
+                <div id="cvButtonContainer"></div>
+                
+                <div class="button-container">
+                    <button class="btn btn-primary" onclick="showPage('contact')">📧 Contact Me</button>
+                    <button class="btn btn-outline" onclick="showPage('projects')">🚀 View Projects</button>
+                </div>
+
+                <!-- Social Media Links -->
+                <div class="social-links" id="socialLinks">
+                    <a href="https://github.com/abelmogos" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/abelmogos" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://t.me/abelmogos" target="_blank"><i class="fab fa-telegram"></i></a>
+                    <a href="https://instagram.com/abelmogos" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📖 About Me</h2>
+                <p id="profileFullBio">I am Abel Mogos, a 4th year Computer Science student passionate about web development and programming.</p>
+                <p id="profileEducation" style="margin-top: 1rem; color: #aaa;"></p>
+            </div>
+        </div>
+
+        <!-- Skills Page -->
+        <div id="skills-page" class="page">
+            <div class="card"><h2>💻 Technical Skills</h2><div id="skillsList">Loading skills...</div></div>
+        </div>
+
+        <!-- Projects Page -->
+        <div id="projects-page" class="page">
+            <div class="card"><h2>🚀 Featured Projects</h2><div id="projectsList">Loading projects...</div></div>
+        </div>
+
+        <!-- Blogs Page -->
+        <div id="blogs-page" class="page">
+            <div class="card"><h2>📝 Latest Insights</h2><div id="blogsList">Loading blogs...</div></div>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact-page" class="page">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h2><i class="fas fa-address-card"></i> Contact Information</h2>
+                    <div class="info-item"><i class="fas fa-user"></i><div><h3>Name</h3><p id="contactName">Abel Mogos</p></div></div>
+                    <div class="info-item"><i class="fas fa-envelope"></i><div><h3>Email</h3><p>abelmogos28@gmail.com</p></div></div>
+                    <div class="info-item"><i class="fas fa-map-marker-alt"></i><div><h3>Location</h3><p>Maiychew, Tigray, Ethiopia</p></div></div>
+                    <div class="info-item"><i class="fas fa-clock"></i><div><h3>Response Time</h3><p>Within 24 hours</p></div></div>
+                    <div class="social-links" id="contactSocialLinks"></div>
+                </div>
+                <div class="contact-form-card">
+                    <h2><i class="fas fa-paper-plane"></i> Send Message</h2>
+                    <form id="contactForm">
+                        <input type="text" id="name" placeholder="Your Name" required>
+                        <input type="email" id="email" placeholder="Your Email" required>
+                        <input type="text" id="subject" placeholder="Subject">
+                        <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+                        <button type="submit">Send Message</button>
+                    </form>
+                    <div id="contactStatus" style="margin-top: 1rem; text-align: center;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer><p>&copy; 2026 Abel Mogos. All rights reserved. | Built with <i class="fas fa-heart" style="color: #ff6b6b;"></i> using Node.js & MySQL</p></footer>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        const token = localStorage.getItem('token');
+
+        // Custom cursor
+        const cursor = document.querySelector('.cursor');
+        const cursorFollower = document.querySelector('.cursor-follower');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 10 + 'px';
+            cursor.style.top = e.clientY - 10 + 'px';
+            cursorFollower.style.left = e.clientX - 20 + 'px';
+            cursorFollower.style.top = e.clientY - 20 + 'px';
+        });
+
+        // Load Profile Data from Database
+        async function loadProfileData() {
+            try {
+                if (token) {
+                    const response = await fetch(`${API_URL}/users/profile`, {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    const data = await response.json();
+                    if (data.success && data.profile) {
+                        const profile = data.profile;
+                        if (profile.name) document.getElementById('profileName').innerText = profile.name;
+                        if (profile.bio) {
+                            document.getElementById('profileBio').innerHTML = profile.bio;
+                            document.getElementById('profileFullBio').innerHTML = profile.bio;
+                        }
+                        if (profile.education) document.getElementById('profileEducation').innerHTML = profile.education;
+                        if (profile.profile_photo) document.getElementById('profileImage').src = profile.profile_photo;
+                        
+                        // CV Download Button
+                        if (profile.cv_url && profile.cv_url !== '') {
+                            document.getElementById('cvButtonContainer').innerHTML = `<a href="${profile.cv_url}" class="cv-btn" download><i class="fas fa-download"></i> Download CV</a>`;
+                        } else {
+                            document.getElementById('cvButtonContainer').innerHTML = '';
+                        }
+                    }
+                }
+            } catch(e) { console.log('Using default profile'); }
+        }
+
+        // Load Social Links
+        function loadSocialLinks() {
+            const savedLinks = localStorage.getItem('socialLinks');
+            if (savedLinks) {
+                const links = JSON.parse(savedLinks);
+                const socialContainer = document.getElementById('socialLinks');
+                const contactSocialContainer = document.getElementById('contactSocialLinks');
+                
+                let socialHtml = '';
+                if (links.github) socialHtml += `<a href="${links.github}" target="_blank"><i class="fab fa-github"></i></a>`;
+                if (links.linkedin) socialHtml += `<a href="${links.linkedin}" target="_blank"><i class="fab fa-linkedin-in"></i></a>`;
+                if (links.telegram) socialHtml += `<a href="${links.telegram}" target="_blank"><i class="fab fa-telegram"></i></a>`;
+                if (links.instagram) socialHtml += `<a href="${links.instagram}" target="_blank"><i class="fab fa-instagram"></i></a>`;
+                if (links.facebook) socialHtml += `<a href="${links.facebook}" target="_blank"><i class="fab fa-facebook"></i></a>`;
+                if (links.twitter) socialHtml += `<a href="${links.twitter}" target="_blank"><i class="fab fa-twitter"></i></a>`;
+                if (links.youtube) socialHtml += `<a href="${links.youtube}" target="_blank"><i class="fab fa-youtube"></i></a>`;
+                
+                if (socialContainer) socialContainer.innerHTML = socialHtml;
+                if (contactSocialContainer) contactSocialContainer.innerHTML = socialHtml;
+            }
+        }
+
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById(`${page}-page`).classList.add('active-page');
+            if (page === 'skills') loadSkills();
+            if (page === 'projects') loadProjects();
+            if (page === 'blogs') loadBlogs();
+        }
+
+        async function loadSkills() {
+            try {
+                const res = await fetch(`${API_URL}/skills`);
+                const data = await res.json();
+                const skills = data.skills || [];
+                document.getElementById('skillsList').innerHTML = skills.map(s => `
+                    <div style="margin-bottom:1rem;"><strong>${s.name}</strong>
+                    <div style="background:rgba(255,255,255,0.2); height:25px; border-radius:12px; margin-top:5px; overflow:hidden;">
+                        <div style="width:${s.percentage}%; background:linear-gradient(90deg,#00d2ff,#3a7bd5); height:100%; border-radius:12px; padding-left:10px; line-height:25px;">${s.percentage}%</div>
+                    </div></div>
+                `).join('');
+            } catch(e) { console.error(e); }
+        }
+
+        async function loadProjects() {
+            try {
+                const res = await fetch(`${API_URL}/projects`);
+                const data = await res.json();
+                const projects = data.projects || [];
+                document.getElementById('projectsList').innerHTML = projects.map(p => `
+                    <div style="margin-bottom:1.5rem; padding:1rem; background:rgba(255,255,255,0.05); border-radius:10px;">
+                        <strong style="color:#00d2ff;">${p.title}</strong>
+                        <p>${p.description || ''}</p>
+                        <small>${p.technologies || ''}</small>
+                        ${p.image ? `<div><img src="${p.image}" style="max-width:100px; border-radius:10px; margin-top:10px;"></div>` : ''}
+                    </div>
+                `).join('');
+            } catch(e) { console.error(e); }
+        }
+
+        async function loadBlogs() {
+            try {
+                const res = await fetch(`${API_URL}/blogs/published`);
+                const data = await res.json();
+                const blogs = data.blogs || [];
+                document.getElementById('blogsList').innerHTML = blogs.map(b => `
+                    <div style="margin-bottom:1rem; padding:1rem; background:rgba(255,255,255,0.05); border-radius:10px;">
+                        <strong style="color:#00d2ff;">${b.title}</strong>
+                        <p>${b.content?.substring(0,100) || ''}...</p>
+                        <small>${new Date(b.created_at).toLocaleDateString()}</small>
+                    </div>
+                `).join('');
+            } catch(e) { console.error(e); }
+        }
+
+        // Contact Form
+        document.getElementById('contactForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const status = document.getElementById('contactStatus');
+            status.innerHTML = 'Sending...';
+            try {
+                const res = await fetch(`${API_URL}/messages`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: document.getElementById('name').value,
+                        email: document.getElementById('email').value,
+                        subject: document.getElementById('subject').value,
+                        message: document.getElementById('message').value
+                    })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    status.innerHTML = '✅ Message sent successfully!';
+                    status.style.color = '#00ff00';
+                    document.getElementById('contactForm').reset();
+                    setTimeout(() => status.innerHTML = '', 3000);
+                } else { status.innerHTML = '❌ Failed to send'; status.style.color = '#ff4444'; }
+            } catch(e) { status.innerHTML = '❌ Error sending'; status.style.color = '#ff4444'; }
+        });
+
+        // Typing animation
+        const roles = ['Computer Science Student', 'Full Stack Developer', 'Problem Solver', 'Tech Enthusiast'];
+        let i = 0, j = 0, del = false, el = document.getElementById('typed-text');
+        function type() {
+            const r = roles[i];
+            if (del) { el.textContent = r.substring(0, j-1); j--; if (j === 0) { del = false; i = (i+1)%roles.length; } }
+            else { el.textContent = r.substring(0, j+1); j++; if (j === r.length) { del = true; setTimeout(type, 2000); return; } }
+            setTimeout(type, del ? 50 : 100);
+        }
+        type();
+
+        loadProfileData();
+        loadSocialLinks();
+        showPage('home');
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+﻿        <!-- Profile Page with Upload -->
+        <div id="profile-page" class="page">
+            <div class="card">
+                <h2><i class="fas fa-user-circle"></i> Profile Management</h2>
+                
+                <!-- Profile Preview -->
+                <div class="profile-preview" style="display: flex; gap: 2rem; margin-bottom: 2rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 15px; flex-wrap: wrap;">
+                    <div style="text-align: center;">
+                        <img id="previewImg" src="/Abel.jpg" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid #00d2ff;">
+                        <button onclick="document.getElementById('photoUpload').click()" style="margin-top: 10px; padding: 5px 15px; font-size: 0.8rem;">📷 Upload Photo</button>
+                        <input type="file" id="photoUpload" accept="image/*" style="display: none;" onchange="uploadPhoto()">
+                    </div>
+                    <div style="flex: 1;">
+                        <h3 id="previewName">Abel Mogos</h3>
+                        <p id="previewBio">Loading...</p>
+                        <p id="previewEducation">Loading...</p>
+                        <div style="margin-top: 10px;">
+                            <button onclick="document.getElementById('cvUpload').click()" style="padding: 5px 15px; font-size: 0.8rem; background: #ffa500;">📄 Upload CV</button>
+                            <a id="previewCv" href="#" target="_blank" style="margin-left: 10px; color: #00d2ff;">Download CV</a>
+                        </div>
+                        <input type="file" id="cvUpload" accept=".pdf,.doc,.docx" style="display: none;" onchange="uploadCV()">
+                    </div>
+                </div>
+
+                <form id="profileForm">
+                    <input type="text" id="fullName" placeholder="Full Name">
+                    <textarea id="bio" rows="3" placeholder="Bio / About Me"></textarea>
+                    <textarea id="education" rows="3" placeholder="Education (e.g., BSc in Computer Science - University Name)"></textarea>
+                    <div id="profileMessage"></div>
+                    <button type="submit">💾 Update Profile</button>
+                </form>
+            </div>
+        </div>

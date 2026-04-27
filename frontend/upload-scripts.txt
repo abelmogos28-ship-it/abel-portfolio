@@ -1,0 +1,57 @@
+﻿        // Photo Upload
+        window.uploadPhoto = async function() {
+            const file = document.getElementById('photoUpload').files[0];
+            if (!file) return;
+            
+            const formData = new FormData();
+            formData.append('photo', file);
+            
+            const statusDiv = document.getElementById('profileMessage');
+            statusDiv.innerHTML = '<div class="success-msg">📤 Uploading photo...</div>';
+            
+            try {
+                const response = await fetch(`${API_URL}/upload/photo`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` },
+                    body: formData
+                });
+                const data = await response.json();
+                if (data.success) {
+                    document.getElementById('photoUrl').value = data.fileUrl;
+                    document.getElementById('previewImg').src = data.fileUrl;
+                    statusDiv.innerHTML = '<div class="success-msg">✅ Photo uploaded! Click Update Profile to save.</div>';
+                    setTimeout(() => statusDiv.innerHTML = '', 3000);
+                }
+            } catch (error) {
+                statusDiv.innerHTML = '<div class="error-msg">❌ Upload failed</div>';
+            }
+        };
+
+        // CV Upload
+        window.uploadCV = async function() {
+            const file = document.getElementById('cvUpload').files[0];
+            if (!file) return;
+            
+            const formData = new FormData();
+            formData.append('cv', file);
+            
+            const statusDiv = document.getElementById('profileMessage');
+            statusDiv.innerHTML = '<div class="success-msg">📤 Uploading CV...</div>';
+            
+            try {
+                const response = await fetch(`${API_URL}/upload/cv`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` },
+                    body: formData
+                });
+                const data = await response.json();
+                if (data.success) {
+                    document.getElementById('cvUrl').value = data.fileUrl;
+                    document.getElementById('previewCv').href = data.fileUrl;
+                    statusDiv.innerHTML = '<div class="success-msg">✅ CV uploaded! Click Update Profile to save.</div>';
+                    setTimeout(() => statusDiv.innerHTML = '', 3000);
+                }
+            } catch (error) {
+                statusDiv.innerHTML = '<div class="error-msg">❌ Upload failed</div>';
+            }
+        };
